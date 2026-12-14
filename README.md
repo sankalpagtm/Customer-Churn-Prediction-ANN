@@ -207,6 +207,16 @@ These files ensure that new customer data is preprocessed consistently with the 
 - Explore feature importance and model explainability.
 - Improve the dashboard with additional visualizations.
 
+## Application Screenshots
+
+### Customer Input Interface
+
+![Customer Input Interface](screenshots/ss1.png)
+
+### Prediction Result
+
+![Churn Prediction Result](screenshots/ss2.png)
+
 ## Author
 
 **Sankalpa Gautam**
