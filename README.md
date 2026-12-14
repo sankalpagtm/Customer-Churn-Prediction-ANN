@@ -1,98 +1,224 @@
-# ChurnSense — Customer Churn Prediction using ANN
+# Customer Churn Prediction Using Artificial Neural Network (ANN)
 
-ChurnSense is an interactive customer churn prediction application built with **TensorFlow/Keras** and **Streamlit**. It uses a trained Artificial Neural Network (ANN) to estimate the probability that a bank customer will leave.
+<p align="center">
+  <strong>An end-to-end Deep Learning project to predict whether a bank customer is likely to leave the bank.</strong>
+</p>
+
+<p align="center">
+  <a href="https://customer-churn-using-ann.streamlit.app/">
+    <img src="https://img.shields.io/badge/Live%20Demo-Try%20the%20App-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white" alt="Live Demo">
+  </a>
+  <a href="https://github.com/sankalpagtm/Customer-Churn-Prediction-ANN">
+    <img src="https://img.shields.io/badge/GitHub-Repository-181717?style=for-the-badge&logo=github" alt="GitHub Repository">
+  </a>
+</p>
+
+---
+
+## Overview
+
+Customer churn refers to the situation in which customers stop using a company's products or services. Predicting customer churn helps businesses identify customers who may leave and take proactive steps to retain them.
+
+This project uses an **Artificial Neural Network (ANN)** built with TensorFlow and Keras to predict whether a bank customer is likely to leave the bank based on their account information and activity.
+
+The trained model is integrated into a Streamlit web application, allowing users to enter customer details and receive a churn prediction with its probability.
 
 ## Live Demo
 
-Add your deployed Streamlit app URL here after deployment.
+**Try the deployed application here:**
 
-## Features
+### [Customer Churn Prediction – Streamlit App](https://customer-churn-using-ann.streamlit.app/)
 
-- Enter customer account and financial details through an interactive form.
-- Encode geography and gender inputs into the model's expected features.
-- Apply the same fitted `StandardScaler` used during model training.
-- Generate a churn probability using the saved ANN model.
-- Display a simple prediction result and the prepared model input features.
+Enter customer information and get an instant prediction.
 
 ## Tech Stack
 
-- Python
-- TensorFlow / Keras
-- Pandas and NumPy
-- Scikit-learn
-- Joblib
-- Streamlit
+| Technology | Purpose |
+|---|---|
+| Python | Programming language |
+| Pandas | Data manipulation |
+| NumPy | Numerical operations |
+| Matplotlib & Seaborn | Data visualization |
+| Scikit-learn | Data preprocessing and feature scaling |
+| TensorFlow & Keras | Artificial Neural Network |
+| Joblib | Saving and loading preprocessing objects |
+| Streamlit | Web application and deployment |
+
+## Project Workflow
+
+1. Data loading and exploration
+2. Data cleaning and preprocessing
+3. Categorical feature encoding
+4. Train-test splitting
+5. Feature scaling using StandardScaler
+6. ANN model development using Keras
+7. Model training and evaluation
+8. Saving the trained model and preprocessing objects
+9. Building an interactive Streamlit application
+10. Deployment using Streamlit Community Cloud
+
+## Dataset & Preprocessing
+
+The project uses the `Churn_Modelling.csv` dataset.
+
+### Preprocessing steps
+
+- Removed unnecessary columns: `RowNumber`, `CustomerId`, and `Surname`.
+- Removed `Age` and `Tenure` from the feature set used for training.
+- Converted categorical variables (`Geography` and `Gender`) into numerical features using one-hot encoding.
+- Separated the independent features (X) and target variable (y).
+- Split the dataset into training and testing sets using an 80:20 ratio.
+- Applied `StandardScaler` to scale the input features.
+
+### Features used by the model
+
+The model takes **11 input features**:
+
+| Feature | Description |
+|---|---|
+| CreditScore | Customer's credit score |
+| Balance | Account balance |
+| NumOfProducts | Number of bank products used |
+| HasCrCard | Whether the customer has a credit card |
+| IsActiveMember | Whether the customer is an active member |
+| EstimatedSalary | Estimated customer salary |
+| Geography_France | Whether the customer is from France |
+| Geography_Germany | Whether the customer is from Germany |
+| Geography_Spain | Whether the customer is from Spain |
+| Gender_Female | Whether the customer is female |
+| Gender_Male | Whether the customer is male |
+
+**Target variable:** `Exited`
+
+- `0` – Customer stays
+- `1` – Customer leaves
+
+## Artificial Neural Network Architecture
+
+The prediction model was developed using TensorFlow/Keras.
+
+The network consists of:
+
+- **Input:** 11 features
+- **Hidden Layer 1:** 11 neurons with ReLU activation
+- **Hidden Layer 2:** 11 neurons with ReLU activation
+- **Output Layer:** 1 neuron with Sigmoid activation
+
+The sigmoid activation function produces a probability between 0 and 1, which is used to predict the likelihood of customer churn.
+
+## Model Performance
+
+The model achieved approximately **82.5% accuracy** on the test dataset.
+
+The prediction application uses a 0.5 probability threshold:
+
+- Probability ≥ 0.5 → Likely to leave
+- Probability < 0.5 → Likely to stay
+
+## Streamlit Application
+
+The trained ANN is integrated into an interactive Streamlit dashboard.
+
+Users can:
+
+- Enter customer account information.
+- Select geographical location and gender.
+- Specify the number of products and account activity.
+- Submit customer details for prediction.
+- View the predicted churn probability and result.
 
 ## Project Structure
 
 ```text
-Customer-Churn-Prediction/
+Customer-Churn-Prediction-ANN/
+│
 ├── app.py
+├── customerchurn.ipynb
+├── Churn_Modelling.csv
+│
 ├── churn_model.keras
 ├── scaler.pkl
 ├── feature_columns.pkl
+│
 ├── requirements.txt
-├── .gitignore
-└── README.md
+├── README.md
+└── .gitignore
 ```
 
-You can also include your training notebook and dataset if you want the repository to document the experimentation process. Do not commit private or sensitive data.
-
 ## Run Locally
+
+Follow these steps to run the project on your local machine.
 
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/YOUR-USERNAME/YOUR-REPOSITORY.git
-cd YOUR-REPOSITORY
+git clone https://github.com/sankalpagtm/Customer-Churn-Prediction-ANN.git
 ```
 
-### 2. (Recommended) Create and activate a virtual environment
-
-Windows:
+### 2. Navigate to the project directory
 
 ```bash
-python -m venv .venv
-.venv\\Scripts\\activate
+cd Customer-Churn-Prediction-ANN
 ```
 
-macOS / Linux:
+### 3. Create a virtual environment (recommended)
 
 ```bash
-python3 -m venv .venv
-source .venv/bin/activate
+python -m venv venv
 ```
 
-### 3. Install dependencies
+Activate it on Windows:
 
 ```bash
-python -m pip install -r requirements.txt
+venv\Scripts\activate
 ```
 
-### 4. Run the application
+### 4. Install dependencies
 
 ```bash
-python -m streamlit run app.py
+pip install -r requirements.txt
 ```
 
-## Model and Preprocessing
+### 5. Run the Streamlit application
 
-The application loads three artifacts created during model development:
+```bash
+streamlit run app.py
+```
 
-- `churn_model.keras` — trained Keras ANN.
-- `scaler.pkl` — fitted feature scaler.
-- `feature_columns.pkl` — feature names and their training order.
+The application will open in your browser.
 
-The app uses the saved feature order and fitted scaler to prepare new customer input. It does not retrain the model when the application starts.
+## Saved Model Files
 
-**Important:** Keep these three files in the same directory as `app.py`. The app's inputs must match the features used to train the saved model.
+The project includes three important saved artifacts:
 
-## Notes
+| File | Purpose |
+|---|---|
+| `churn_model.keras` | Trained Artificial Neural Network |
+| `scaler.pkl` | Fitted StandardScaler used during training |
+| `feature_columns.pkl` | Original feature names and order used by the model |
 
-- The app uses a default classification threshold of 0.50.
-- The displayed probability is a model estimate, not a guarantee that a customer will leave.
-- This project is for educational and demonstration purposes.
+These files ensure that new customer data is preprocessed consistently with the training data before making predictions.
+
+## Future Improvements
+
+- Experiment with different ANN architectures and hyperparameters.
+- Improve model performance through hyperparameter tuning.
+- Add more evaluation metrics such as precision, recall, F1-score, and ROC-AUC.
+- Explore feature importance and model explainability.
+- Improve the dashboard with additional visualizations.
 
 ## Author
 
-Add your name and GitHub profile link here.
+**Sankalpa Gautam**
+
+Computer Engineering Student | Aspiring AI/ML Engineer
+
+- GitHub: [@sankalpagtm](https://github.com/sankalpagtm)
+- Project Repository: [Customer Churn Prediction Using ANN](https://github.com/sankalpagtm/Customer-Churn-Prediction-ANN)
+- Live Application: [Try the Streamlit App](https://customer-churn-using-ann.streamlit.app/)
+
+---
+
+<p align="center">
+  If you find this project interesting, consider giving the repository a ⭐.
+</p>
